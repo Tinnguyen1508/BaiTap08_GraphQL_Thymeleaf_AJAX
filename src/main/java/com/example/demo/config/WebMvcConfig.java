@@ -12,7 +12,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        // Chặn toàn bộ các đường dẫn bắt đầu bằng /admin/
-        registry.addInterceptor(adminInterceptor).addPathPatterns("/admin/**");
+    	registry.addInterceptor(adminInterceptor)
+        .addPathPatterns("/**")
+        .excludePathPatterns("/graphql-home", "/apis/graphql/**", "/graphiql/**", "/login", "/auth/**");
     }
 }

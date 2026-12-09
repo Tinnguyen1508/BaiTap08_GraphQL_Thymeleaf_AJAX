@@ -11,6 +11,13 @@ import com.example.demo.entity.User;
 public class AdminInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        String uri = request.getRequestURI();
+
+        // Cho phép đi qua trang chủ, giao diện GraphiQL và endpoint GraphQL
+      
+        if (uri.contains("/home") || uri.contains("/graphql-home") || uri.contains("/graphiql") || uri.contains("/apis/graphql")) {
+            return true;
+        }
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
 

@@ -1,0 +1,42 @@
+type Product {
+    productId: ID!
+    productName: String!
+    quantity: Int!
+    unitPrice: Float!
+    images: String
+    description: String!
+    discount: Float!
+    status: Int!
+    category: Category
+}
+
+type ProductPage {
+    content: [Product]
+    totalPages: Int
+    totalElements: Int
+    number: Int
+}
+
+input ProductInput {
+    productName: String!
+    quantity: Int!
+    unitPrice: Float!
+    images: String
+    description: String!
+    discount: Float = 0
+    status: Int = 1
+    categoryId: ID!
+}
+
+type Query {
+    productsSortedByPriceAsc: [Product]
+    productsByCategoryId(categoryId: ID!): [Product]
+    searchProducts(productName: String, page: Int = 0, size: Int = 5): ProductPage
+    productById(productId: ID!): Product
+}
+
+type Mutation {
+    createProduct(product: ProductInput!): Product
+    updateProduct(productId: ID!, product: ProductInput!): Product
+    deleteProductById(productId: ID!): Boolean
+}
